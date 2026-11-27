@@ -1,0 +1,23 @@
+command: ["streamlit", "run", "app.py"]
+
+# Bind these as App resources in the Databricks Apps UI (Configure → App resources):
+#   sql-warehouse      SQL warehouse (Can use) — results are stored in Unity Catalog through it
+#   collibra-user      Secret governance-cockpit/collibra-user (Can read)
+#   collibra-password  Secret governance-cockpit/collibra-password (Can read)
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: COLLIBRA_USER
+    valueFrom: collibra-user
+  - name: COLLIBRA_PASSWORD
+    valueFrom: collibra-password
+  - name: COCKPIT_CATALOG
+    value: "main"
+  - name: COCKPIT_SCHEMA
+    value: "governance_cockpit"
+  - name: COCKPIT_JUDGE_MODEL
+    value: "databricks-claude-sonnet-4"
+  - name: COCKPIT_EMBEDDING_MODEL
+    value: "databricks-gte-large-en"
+  - name: COCKPIT_SIMILARITY_THRESHOLD
+    value: "0.85"

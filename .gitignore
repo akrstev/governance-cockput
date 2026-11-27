@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.pyc
+
+# Personal working files, not part of the cockpit
+products.csv
+ports.csv
+export.json
